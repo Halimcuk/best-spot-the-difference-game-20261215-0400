@@ -1,0 +1,72 @@
+/* Five Landings — warm river-wood frame, serif display type, high thumbnail contrast. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #241407 radial-gradient(1200px 500px at 50% -80px, #4a2a0e, #241407);
+  color: #f7ead2; width: 1280px; margin: 0 auto; padding: 6px 14px 4px;
+  overflow: hidden; user-select: none;
+}
+#topbar { display: flex; align-items: center; gap: 18px; height: 54px; }
+#title-block h1 { font-size: 30px; letter-spacing: 4px; color: #ffd98a; line-height: 1; text-shadow: 0 2px 0 #0008; }
+#title-block p { font-size: 12.5px; font-style: italic; color: #e8cf9f; margin-top: 3px; }
+#scene-title { flex: 1; text-align: center; }
+#scene-kicker { font-size: 11px; letter-spacing: 3px; color: #d9b878; }
+#scene-name { font-size: 24px; font-weight: bold; color: #fff3da; }
+#counter-box { text-align: center; background: #3a1f08; border: 2px solid #d9a441; border-radius: 10px; padding: 2px 16px 4px; min-width: 168px; }
+#counter-big { font-size: 30px; font-weight: bold; line-height: 1; color: #ffd98a; }
+#counter-label { font-size: 10.5px; letter-spacing: 2.5px; color: #f0dcae; }
+
+#hud { display: flex; align-items: center; gap: 14px; height: 40px; background: #331c07;
+  border: 1px solid #8a5a1e; border-radius: 9px; padding: 4px 12px; font-size: 16px; }
+.hud-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.hud-label { font-size: 10.5px; letter-spacing: 2px; color: #d9b878; }
+#hud-time, #hud-score, #hud-streak, #hud-found { font-weight: bold; font-size: 19px; color: #fff3da; min-width: 44px; }
+#hud-streak { color: #ffb84d; min-width: 34px; }
+#time-track { width: 150px; height: 10px; background: #1c0f03; border: 1px solid #8a5a1e; border-radius: 5px; overflow: hidden; display: inline-block; }
+#time-bar { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #e07b2a, #ffd98a); }
+#hud button, #howto button {
+  font-family: inherit; font-size: 13.5px; font-weight: bold; cursor: pointer;
+  background: #5a3410; color: #ffe9bd; border: 1.5px solid #d9a441; border-radius: 8px; padding: 5px 11px;
+}
+#hud button:hover, #howto button:hover { background: #7a4818; }
+#btn-hint { margin-left: auto; background: #7a4a12; }
+
+#stage-wrap { position: relative; margin-top: 6px; }
+#stage { display: block; width: 1252px; height: 302px; border: 3px solid #8a5a1e; border-radius: 10px;
+  background: #10222e; cursor: crosshair; }
+#howto {
+  position: absolute; top: 8px; right: 8px; width: 392px; max-height: 286px; overflow: hidden;
+  background: #2e1a06f2; border: 2px solid #d9a441; border-radius: 12px; padding: 9px 15px;
+  font-size: 11.8px; line-height: 1.27; box-shadow: 0 8px 30px #000c;
+}
+#howto h2 { color: #ffd98a; font-size: 18px; letter-spacing: 1px; margin-bottom: 3px; }
+#howto h3 { color: #ffd98a; font-size: 14px; margin: 6px 0 2px; }
+#howto ul, #howto ol { margin-left: 18px; }
+#howto b { color: #ffd98a; }
+#btn-how-close { margin-top: 9px; }
+#banner {
+  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  background: #2e1a06f5; border: 3px solid #ffd98a; border-radius: 16px; padding: 20px 38px;
+  text-align: center; font-size: 19px; line-height: 1.5; box-shadow: 0 10px 40px #000d; z-index: 5;
+}
+#banner .grade { font-size: 64px; font-weight: bold; color: #ffd98a; line-height: 1.05; }
+#banner button { font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
+  background: #7a4a12; color: #ffe9bd; border: 2px solid #d9a441; border-radius: 9px; padding: 7px 20px; }
+
+#bottombar { display: flex; gap: 14px; align-items: stretch; margin-top: 6px; height: 44px; }
+#scene-map { display: flex; gap: 6px; }
+#scene-map button {
+  font-family: inherit; cursor: pointer; text-align: left; width: 154px; padding: 5px 8px; white-space: nowrap;
+  background: #331c07; color: #e8cf9f; border: 1.5px solid #8a5a1e; border-radius: 9px; line-height: 1.3;
+}
+#scene-map button .t { font-size: 11.5px; color: #d9b878; letter-spacing: .5px; }
+#scene-map button .n { font-size: 12.5px; font-weight: bold; color: #fff3da; }
+#scene-map button .d { font-size: 11px; font-style: italic; display: block; }
+#scene-map button.active { background: #6b3f10; border-color: #ffd98a; }
+#scene-map button.done { border-color: #7fae4c; }
+#scene-map button.done .d { color: #b7dd8a; }
+#log {
+  flex: 1; background: #2a1806; border: 1px solid #8a5a1e; border-radius: 9px; padding: 6px 12px;
+  font-size: 14px; font-style: italic; color: #ffe9bd; line-height: 1.35; overflow: hidden;
+}
+#keys-line { text-align: center; font-size: 11.5px; color: #c9a86a; margin-top: 4px; letter-spacing: .4px; }
